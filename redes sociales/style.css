@@ -1,0 +1,167 @@
+/* Variables para colores y fuentes */
+:root {
+    --bg-color: #e0e0e0; /* Gris claro de fondo, como un lienzo de Paint */
+    --main-border-color: #000000; /* Negro para los bordes */
+    --accent-color: #008080; /* Azul verdoso, como el de algunas interfaces antiguas */
+    --text-color: #333;
+    --link-bg-color: #ffffff; /* Fondo blanco para los botones de link */
+    --font-pixel: 'Press Start 2P', cursive; /* Fuente pixelada para títulos */
+    --font-body: 'Roboto', sans-serif; /* Fuente más legible para el cuerpo */
+}
+
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 20px;
+    /* --- Aquí es donde se añade la imagen de fondo --- */
+    background-image: url('https://i.imgur.com/74Hu0p5.jpeg'); /* Reemplaza con la ruta de tu imagen */
+    background-size: cover; /* Ajusta la imagen para cubrir todo el body */
+    background-position: center; /* Centra la imagen de fondo */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
+    /* --- Fin de la adición de la imagen de fondo --- */
+    
+    background-color: var(--bg-color); /* Esto actuará como color de respaldo si la imagen no carga */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea al principio para que el contenido no esté pegado al centro vertical */
+    min-height: 100vh;
+    box-sizing: border-box; /* Incluye el padding en el tamaño total */
+}
+
+.container {
+    width: 100%;
+    max-width: 500px; /* Ancho máximo para el contenido principal */
+    background-color: #c0c0c0; /* Gris más oscuro para el "cuadro" principal, como una ventana de Paint */
+    border: 2px solid var(--main-border-color);
+    box-shadow: 4px 4px 0px 0px var(--main-border-color); /* Sombra "pixelada" */
+    padding: 20px;
+    text-align: center;
+    border-radius: 0; /* Sin bordes redondeados para el look retro */
+}
+
+header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #666; /* Borde inferior punteado */
+}
+
+.profile-area {
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Foto de perfil redonda */
+    border: 3px solid var(--main-border-color);
+    object-fit: cover;
+    margin-bottom: 15px;
+    box-shadow: 2px 2px 0px 0px var(--main-border-color); /* Sombra también para la foto */
+}
+
+h1 {
+    font-family: var(--font-pixel);
+    font-size: 1.8em;
+    color: var(--main-border-color);
+    margin-top: 10px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.7); /* Pequeña sombra de texto para "resaltar" */
+}
+
+p {
+    font-family: var(--font-body);
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre los botones */
+}
+
+.social-link {
+    display: flex; /* Para alinear el icono y el texto */
+    align-items: center;
+    justify-content: center;
+    background-color: var(--link-bg-color);
+    color: var(--main-border-color);
+    padding: 15px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em;
+    border: 2px solid var(--main-border-color);
+    box-shadow: 3px 3px 0px 0px var(--main-border-color);
+    transition: all 0.1s ease-in-out; /* Transición más rápida para el efecto "clic" */
+    position: relative;
+    overflow: hidden; /* Para el efecto hover */
+}
+
+.social-link i {
+    margin-right: 10px;
+    font-size: 1.3em;
+}
+
+.social-link:hover {
+    transform: translate(2px, 2px); /* Efecto de "botón presionado" */
+    box-shadow: 1px 1px 0px 0px var(--main-border-color); /* La sombra se reduce */
+    background-color: #f0f0f0; /* Un pequeño cambio de color */
+}
+
+/* Colores específicos para cada red social (opcional) */
+.social-link.youtube { background-color: #ff0000; color: white; }
+.social-link.youtube:hover { background-color: #cc0000; }
+.social-link.tiktok { background-color: #000000; color: white; }
+.social-link.tiktok:hover { background-color: #333333; }
+.social-link.instagram { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: white; }
+.social-link.instagram:hover { filter: brightness(0.9); }
+.social-link.facebook { background-color: #3b5998; color: white; }
+.social-link.facebook:hover { background-color: #2d4373; }
+.social-link.whatsapp { background-color: #25d366; color: white; }
+.social-link.whatsapp:hover { background-color: #1da851; }
+.social-link.twitter { background-color: #1DA1F2; color: white; }
+.social-link.twitter:hover { background-color: #0c85d0; }
+.social-link.linkedin { background-color: #0A66C2; color: white; }
+.social-link.linkedin:hover { background-color: #07478d; }
+
+
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px dashed #666;
+    color: var(--text-color);
+    font-size: 0.9em;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        box-shadow: 2px 2px 0px 0px var(--main-border-color);
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+    }
+
+    .social-link {
+        font-size: 1.1em;
+        padding: 12px 15px;
+    }
+
+    .social-link i {
+        font-size: 1.1em;
+    }
+}
